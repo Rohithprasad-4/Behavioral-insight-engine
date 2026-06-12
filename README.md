@@ -1,348 +1,238 @@
-\# Behavioral Insight Engine
+# Behavioral Insight Engine
 
+## Overview
 
+Behavioral Insight Engine is an end-to-end behavioral analytics system designed to transform raw behavioral observations into actionable, explainable, and evidence-backed insights.
 
-\## Overview
+The system analyzes daily behavioral metrics such as physical activity, sleep, screen time, deep work, and exercise habits to identify meaningful behavioral changes, detect anomalies, and generate human-readable insights with supporting evidence and confidence scores.
 
+Built as part of the Chronis AI/ML Engineering Assessment, the project emphasizes transparency, engineering judgment, and explainability over model complexity.
 
+---
 
-This project analyzes behavioral data and generates explainable, evidence-backed insights regarding changes in activity, sleep, screen time, deep work, and exercise behavior.
+## Key Features
 
+### Pattern Discovery
 
+Detects significant behavioral changes across multiple dimensions:
 
-The system prioritizes interpretability, robustness, and engineering judgment over model complexity. Rather than using black-box machine learning models, it applies transparent statistical analysis and rule-based reasoning to identify meaningful behavioral trends.
+* Physical activity trends
+* Sleep quality and duration changes
+* Screen time increases or decreases
+* Deep work and productivity shifts
+* Exercise habit changes
 
+### Anomaly Detection
 
+Identifies statistically unusual observations using z-score analysis and provides explanations for flagged events.
 
-\---
+### Explainable Insight Generation
 
+Every insight includes:
 
-
-\## Features
-
-
-
-\### Pattern Discovery
-
-
-
-Detects significant behavioral changes such as:
-
-
-
-\* Physical activity increase or decline
-
-\* Sleep improvement or deterioration
-
-\* Screen time increase or decrease
-
-\* Deep work productivity changes
-
-\* Exercise activity changes
-
-
-
-\### Anomaly Detection
-
-
-
-Detects statistically unusual observations using z-score analysis and explains why they were flagged.
-
-
-
-\### Insight Generation
-
-
-
-Generates human-readable insights with:
-
-
-
-\* Insight statement
-
-\* Confidence score
-
-\* Supporting evidence
-
-
+* Insight statement
+* Confidence score
+* Supporting evidence
 
 Example:
 
-
-
+```text
 Insight: Physical activity declined over the observation period.
-
-
 
 Confidence: 0.70
 
-
-
 Evidence: Average daily steps decreased from 8,298.71 to 7,426.00.
+```
 
+### Evidence Sufficiency Logic
 
+The system abstains from generating insights when evidence is weak or insufficient, preventing misleading conclusions and reducing false positives.
 
-\### Evidence Sufficiency
+### Automated Reporting
 
+Generates both:
 
+* Machine-readable JSON outputs
+* Human-readable Markdown reports
 
-The system abstains from generating insights when evidence is insufficient.
+---
 
+## System Architecture
 
+```text
+Behavioral Data
+        │
+        ▼
+Data Validation
+        │
+        ▼
+Feature Engineering
+        │
+        ▼
+Pattern Discovery
+        │
+        ▼
+Confidence Scoring
+        │
+        ▼
+Insight Generation
+        │
+        ▼
+Anomaly Detection
+        │
+        ▼
+JSON + Markdown Reports
+```
 
-Small behavioral fluctuations are ignored to prevent misleading conclusions.
+---
 
+## Project Structure
 
-
-\---
-
-
-
-\## Project Structure
-
-
-
+```text
 behavioral-insight-engine/
-
-
-
+│
 ├── Data/
-
-
-
 ├── output/
-
-
-
-│ ├── insights.json
-
-
-
-│ └── report.md
-
-
-
+│   ├── insights.json
+│   └── report.md
+│
 ├── src/
-
-
-
-│ ├── ingest.py
-
-
-
-│ ├── validation.py
-
-
-
-│ ├── feature\_engineering.py
-
-
-
-│ ├── pattern\_detector.py
-
-
-
-│ ├── anomaly\_detection.py
-
-
-
-│ ├── confidence.py
-
-
-
-│ ├── insight\_generator.py
-
-
-
-│ ├── report\_generator.py
-
-
-
-│ └── main.py
-
-
-
+│   ├── ingest.py
+│   ├── validation.py
+│   ├── feature_engineering.py
+│   ├── pattern_detector.py
+│   ├── anomaly_detection.py
+│   ├── confidence.py
+│   ├── insight_generator.py
+│   ├── report_generator.py
+│   └── main.py
+│
 ├── tests/
-
-
-
+│   ├── test_abstention.py
+│   ├── test_anomaly_detection.py
+│   ├── test_insight_generation.py
+│   └── test_pattern_detector.py
+│
 ├── README.md
-
-
-
 ├── decisions.md
-
-
-
 └── requirements.txt
+```
 
+---
 
+## Installation
 
-\---
-
-
-
-\## Installation
-
-
-
-Create and activate a virtual environment:
-
-
+### Create Virtual Environment
 
 ```bash
-
 python -m venv venv
-
-venv\\Scripts\\activate
-
+venv\Scripts\activate
 ```
 
-
-
-Install dependencies:
-
-
+### Install Dependencies
 
 ```bash
-
 pip install -r requirements.txt
-
 ```
 
+---
 
+## Execution
 
-\---
-
-
-
-\## Execution
-
-
-
-Run the complete Behavioral Insight Engine:
-
-
+Run the complete pipeline:
 
 ```bash
-
 python src/main.py
-
 ```
 
+Example output:
 
+```text
+Generated 10 insights
+Detected 0 anomalies
+Saved output/insights.json
+Saved output/report.md
+```
 
-\---
+---
 
+## Outputs
 
+### insights.json
 
-\## Outputs
+Structured machine-readable output containing:
 
+* Generated insights
+* Confidence scores
+* Supporting evidence
+* Detected anomalies
 
+### report.md
 
-\### insights.json
+Human-readable behavioral analysis report suitable for review and interpretation.
 
+---
 
-
-Machine-readable behavioral insights and anomaly detection results.
-
-
-
-\### report.md
-
-
-
-Human-readable behavioral analysis report containing insights, confidence scores, and supporting evidence.
-
-
-
-\---
-
-
-
-\## Testing
-
-
+## Testing
 
 Run the test suite:
 
-
-
 ```bash
-
+set PYTHONPATH=src
 pytest
-
 ```
-
-
 
 Current test coverage includes:
 
+* Pattern detection
+* Insight generation
+* Evidence sufficiency (abstention)
+* Anomaly detection
 
+---
 
-\* Pattern detection
+## Design Principles
 
-\* Evidence sufficiency / abstention
+This project prioritizes:
 
-\* Insight generation
+* Explainability
+* Transparency
+* Reliability
+* Maintainability
+* Engineering Judgment
 
-\* Anomaly detection
+rather than relying on opaque machine learning models.
 
+Every generated insight can be traced directly back to supporting behavioral evidence.
 
+---
 
-\---
+## Future Improvements
 
+Potential enhancements include:
 
+* Personalized behavioral baselines
+* Seasonal trend modeling
+* Probabilistic confidence estimation
+* Multi-metric behavioral correlations
+* Explainable machine learning models
 
-\## Methodology
+---
 
+## Assessment Objectives Addressed
 
+✅ Pattern Discovery
 
-1\. Load and validate behavioral data
+✅ Anomaly Detection
 
-2\. Generate behavioral features
+✅ Insight Generation
 
-3\. Compare baseline behavior with recent behavior
+✅ Confidence Scoring
 
-4\. Detect meaningful behavioral patterns
+✅ Evidence Sufficiency
 
-5\. Calculate confidence scores
+✅ Test Coverage
 
-6\. Generate explainable insights
+✅ Explainable Analytics
 
-7\. Detect anomalies
-
-8\. Export results as JSON and Markdown reports
-
-
-
-\---
-
-
-
-\## Design Philosophy
-
-
-
-This project favors:
-
-
-
-\* Explainability
-
-\* Reliability
-
-\* Engineering judgment
-
-\* Transparency
-
-
-
-over model complexity.
-
-
-
-Every generated insight is traceable to specific supporting evidence from the dataset.
-
-
-
+✅ End-to-End Automation
